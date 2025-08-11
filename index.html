@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Time</title>
+<style>
+    body {
+        background-color: #1c1c1c;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Flag */
+    .flag {
+        margin-top: 30px;
+    }
+    .flag img {
+        width: 60px;
+        vertical-align: middle;
+    }
+
+    /* City and Country */
+    .location {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #f9c72c; /* Exact yellow from screenshot */
+        margin-top: 5px;
+    }
+    .country {
+        font-size: 1rem;
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    /* Clock Layout */
+    .clock {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        font-weight: bold;
+    }
+    .time {
+        font-size: 12rem; /* Big numbers */
+        color: #f9c72c;
+        line-height: 1;
+    }
+    .seconds {
+        font-size: 3.5rem;
+        color: white;
+        margin-left: 5px;
+        margin-top: 25px; /* Align top of seconds */
+    }
+
+    /* Date */
+    .date {
+        font-size: 1.8rem;
+        margin-top: -15px;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<!-- Flag -->
+<div class="flag">
+    <img src="https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg" alt="Japan Flag">
+</div>
+
+<!-- Location -->
+<div class="location">Tokyo</div>
+<div class="country">Japan</div>
+
+<!-- Clock -->
+<div class="clock">
+    <div class="time" id="time">10:16</div>
+    <div class="seconds" id="seconds">50</div>
+</div>
+
+<!-- Date -->
+<div class="date" id="date">Monday, 11 August 2025</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    const options = { timeZone: 'Asia/Tokyo', hour12: false };
+    const hour = now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', hour: '2-digit', ...options });
+    const minute = now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', minute: '2-digit', ...options });
+    const second = now.toLocaleString('en-US', { timeZone: 'Asia/Tokyo', second: '2-digit', ...options });
+
+    document.getElementById("time").textContent = `${hour}:${minute}`;
+    document.getElementById("seconds").textContent = second;
+
+    const dateOptions = { timeZone: 'Asia/Tokyo', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("date").textContent = new Date().toLocaleDateString('en-US', dateOptions);
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+</body>
+</html>
